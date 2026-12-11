@@ -1,0 +1,7 @@
+## Semana 3: La derivada
+
+| Qué le pedí | Qué me respondió | Cómo comprobé que era correcto |
+| :--- | :--- | :--- |
+| El código en Python para calcular las tasas promedio $\Delta y / \Delta t$ entre datos consecutivos y con ventanas más anchas (30 y 90 registros). | Que usara `np.diff(y) / np.diff(t)` para los datos consecutivos y submuestreara con `np.arange(0, len(t), paso)` para suavizar el ruido diario. | Grafiqué ambas series lado a lado y comprobé que al ampliar la ventana a 30 y 90 días desaparecía el zigzag diario y se distinguían los ciclos de subida y caída. |
+| Revisar nuestra derivación a mano del polinomio cúbico $P(t) = a_3 t^3 + a_2 t^2 + a_1 t + a_0$ siguiendo las reglas de linealidad y potencia. | Confirmó que los exponentes bajaban correctamente a $3 a_3 t^2 + 2 a_2 t + a_1$ y que las unidades pasaban de `COP` a `COP/día`. | Verifiqué simbólicamente con `sp.diff(P_sym, t_sym)` en SymPy que `sp.simplify(dP_sym - dP_mano_sym)` diera exactamente `0`. |
+| Cómo estructurar la tabla del cociente incremental $\frac{P(a+h)-P(a)}{h}$ para $h = 1, 0.1, 0.01, 0.001$ en $a = 2000$ y compararla con $P'(a)$. | Que evaluara el cociente en un ciclo `for` sobre `h` y mostrara en un `DataFrame` de `pandas` la diferencia absoluta frente a $P'(2000)$. | Ejecuté el código y comprobé que el error absoluto disminuía linealmente con $h$ hasta acercarse a $P'(2000) \approx 700.10\text{ COP/día}$. |
