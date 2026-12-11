@@ -1,0 +1,7 @@
+## Semana 4: La decisión, los límites y la sustentación
+
+| Qué le pedí | Qué me respondió | Cómo comprobé que era correcto |
+| :--- | :--- | :--- |
+| El código en SymPy para resolver $P'(t) = 0$, evaluar la segunda derivada $P''(t)$ en el punto crítico y calcular el límite cuando $t \to \infty$. | Que usara `sp.solve(dP_sym, t_sym)` para hallar las raíces, filtrara el punto dentro de `[0, 3259]` y evaluara `sp.limit(P_sym, t_sym, sp.oo)`. | Comprobé que $P''(2968.45) = -1.0291 < 0$ (confirmando un máximo local) y que $\lim_{t \to \infty} P(t) = -\infty$ por tener coeficiente cúbico negativo. |
+| Cómo comparar en una tabla y gráfica el máximo predicho por el polinomio cúbico frente al de la campana gaussiana descartada y el dato real. | Que calculara el pico gaussiano en $t = \mu$ con altura $A + C$, convirtiera los días a fechas con `pd.Timedelta` y superpusiera los tres puntos con `plt.scatter`. | Verifiqué en la tabla que la fecha cambia en 120 días (`2026-02-16` vs. `2026-06-17`) y el precio en apenas `$10,221 COP`, coincidiendo visualmente con la gráfica final. |
+| Que actuara como jurado de sustentación y nos hiciera preguntas críticas sobre la diferencia entre el pico real de 2025 y el máximo del modelo en 2026. | Preguntó por qué el modelo ubica el máximo un año después del pico real (`$3.38M`) y por qué eso no invalida el uso del polinomio cúbico. | Discutimos en equipo la diferencia entre ruido/choque transitorio de corto plazo y tendencia estructural suavizada por mínimos cuadrados para defenderlo en la exposición. |
