@@ -1,0 +1,7 @@
+## Semana 2: El modelo
+
+| Qué le pedí | Qué me respondió | Cómo comprobé que era correcto |
+| :--- | :--- | :--- |
+| El código en Python con `numpy` y `scipy.optimize.curve_fit` para ajustar un polinomio de grado 3 y una campana gaussiana con base a los datos congelados y calcular el `MAE`. | Que usara `np.polyfit(t, y, 3)` para el polinomio y definiera `modelo_gaussiano(t, A, mu, sigma, C)` con valores iniciales `p0 = [2_000_000, 2600, 600, 800_000]` en `curve_fit`. | Grafiqué ambas curvas sobre los datos en Colab, comparé sus errores medios absolutos (`MAE`) y verifiqué que `curve_fit` convergiera sin errores. |
+| Que actuara como jurado escéptico y señalara las tres objeciones más fuertes contra elegir el polinomio de grado 3 para el precio del café. | Que un polinomio cúbico diverges hacia $-\infty$ fuera del intervalo, no incorpora variables macroeconómicas (tasa de cambio o clima) y suaviza los picos bruscos diarios. | Acepté la objeción de divergencia y restringí el dominio de validez a $0 \le t \le 3259$ (mostrando el absurdo en $t=5000$), pero mantuve el modelo porque describe la tendencia asimétrica dentro del rango observado. |
+| Cómo verificar a mano la evaluación del polinomio cúbico en un punto específico para contrastarlo con el código. | Que evaluara $P(2600) = a_3(2600)^3 + a_2(2600)^2 + a_1(2600) + a_0$ término por término respetando los signos y unidades de cada coeficiente. | Hice la operación en papel paso a paso y comprobé que el resultado (`$2,328,657.18 COP`) coincidía con `np.polyval(coefs_poly, 2600)`. |
